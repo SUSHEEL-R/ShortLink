@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHORTLINK – Smart URL Shortener with Automated CI/CD Pipeline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar" id="home">
+      <div class="container nav-inner">
+        <a href="#home" class="brand" aria-label="ShortLink Home">
+          <span class="brand-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </span>
+          <span class="brand-text">Short<span>Link</span></span>
+          <span class="brand-badge">CI/CD</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#shortener" class="nav-link">URL Shortener</a>
+          <a href="#analytics" class="nav-link">Analytics</a>
+          <a href="#history" class="nav-link">History</a>
+          <a href="#about" class="nav-link">About</a>
+          <a
+            href="https://github.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-github"
+            id="githubBtn"
+            title="View Project on GitHub"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Hero & URL Shortener Section -->
+      <section class="hero-section" id="shortener">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>Smart URL Shortener &bull; Automated CI/CD Ready</span>
+        </div>
+
+        <h1 class="hero-title">Shorten Your Long URLs. Share Them Anywhere.</h1>
+        <p class="hero-subtitle">Create short, powerful, and trackable links in seconds.</p>
+
+        <div class="card shortener-card">
+          <form id="shortenForm" class="shorten-form" novalidate>
+            <div class="input-group">
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <input
+                type="url"
+                id="longUrlInput"
+                name="originalUrl"
+                placeholder="Paste your long URL here (e.g. https://www.example.com/products/electronics/mobile-phones)"
+                autocomplete="off"
+                required
+              />
+              <button type="submit" class="btn btn-primary" id="generateBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>Generate Short URL</span>
+              </button>
+            </div>
+
+            <div class="form-options">
+              <div class="custom-alias-wrap">
+                <label for="customCodeInput">Optional Custom Alias:</label>
+                <input
+                  type="text"
+                  id="customCodeInput"
+                  name="customCode"
+                  placeholder="e.g. my-link (4-16 chars)"
+                  maxlength="16"
+                />
+              </div>
+              <span class="helper-note">Supports http:// and https:// links with instant QR code &amp; analytics</span>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+          </form>
+
+          <!-- Generated Link & QR Result Card -->
+          <div class="result-panel" id="resultPanel" hidden>
+            <div class="result-info">
+              <span class="result-label">Your ShortLink is Ready</span>
+              <div class="result-link-row">
+                <a href="#" id="generatedShortUrl" target="_blank" rel="noopener noreferrer" class="short-url-display"></a>
+              </div>
+              <p class="original-preview" id="generatedOriginalUrl"></p>
+
+              <div class="result-actions">
+                <button type="button" class="btn btn-secondary" id="copyResultBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span>Copy URL</span>
+                </button>
+                <a href="#" id="openResultBtn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  <span>Open Short URL</span>
+                </a>
+                <button type="button" class="btn btn-outline" id="downloadQrBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Download QR</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="qr-box">
+              <img id="generatedQrImg" alt="Generated ShortLink QR Code" />
+              <span>Scan QR Code</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Metrics Summary -->
+      <section class="stats-grid" aria-label="Key Statistics">
+        <article class="card stat-card">
+          <div class="stat-icon icon-indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">Total URLs Created</span>
+            <strong class="stat-value" id="totalUrlsStat">0</strong>
+          </div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-icon icon-cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">Total Clicks</span>
+            <strong class="stat-value" id="totalClicksStat">0</strong>
+          </div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-icon icon-emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">Active Tracked Links</span>
+            <strong class="stat-value" id="activeLinksStat">0</strong>
+          </div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-icon icon-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">Avg. Clicks / Link</span>
+            <strong class="stat-value" id="avgClicksStat">0</strong>
+          </div>
+        </article>
+      </section>
+
+      <!-- Recent URLs & URL Analytics -->
+      <section class="dashboard-split" id="analytics">
+        <article class="card panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>URL Analytics</h2>
+              <p>Top performing short links by total clicks</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="refreshDashboardBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10" />
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+              </svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+          <div id="analyticsChart" class="analytics-chart">
+            <p class="empty-state">Create and visit short links to view click analytics.</p>
+          </div>
+        </article>
+
+        <article class="card panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Recent URLs</h2>
+              <p>Latest shortened links created in this workspace</p>
+            </div>
+            <span class="pill-count" id="recentCountBadge">0 links</span>
+          </div>
+          <div id="recentUrlsList" class="recent-list">
+            <p class="empty-state">No URLs created yet. Shorten your first link above!</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Full URL Creation History -->
+      <section class="card history-card" id="history">
+        <div class="panel-header history-header">
+          <div>
+            <h2>URL History &amp; Management</h2>
+            <p>Track clicks, generate QR codes, open links, or remove old URLs</p>
+          </div>
+          <div class="history-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="historySearch" placeholder="Filter by URL or short code..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Short Link</th>
+                <th>Original Destination</th>
+                <th>Clicks</th>
+                <th>Created</th>
+                <th>Last Accessed</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="6" class="empty-cell">No shortened URLs yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- About & CI/CD Pipeline Overview -->
+      <section class="card about-card" id="about">
+        <div class="about-grid">
+          <div>
+            <span class="section-tag">DevOps Architecture</span>
+            <h2>Built for Modern Full-Stack &amp; Automated CI/CD</h2>
+            <p class="about-desc">
+              <strong>SHORTLINK</strong> combines an Express.js REST API, MongoDB persistence, and a responsive SaaS
+              dashboard with a complete automated pipeline powered by GitHub, Jest, Docker, Docker Compose, and Jenkins.
+            </p>
+            <div class="tech-pills">
+              <span>Node.js &amp; Express</span>
+              <span>MongoDB &amp; Mongoose</span>
+              <span>Jest &amp; Supertest</span>
+              <span>Docker &amp; Compose</span>
+              <span>Jenkins CI/CD</span>
+              <span>Postman Collection</span>
+            </div>
+          </div>
+          <div class="pipeline-steps">
+            <div class="pipe-step"><span>01</span><div><strong>GitHub Push</strong><small>Webhook triggers Jenkins</small></div></div>
+            <div class="pipe-step"><span>02</span><div><strong>Install &amp; Jest Tests</strong><small>Halts pipeline on failure</small></div></div>
+            <div class="pipe-step"><span>03</span><div><strong>Docker Image Build</strong><small>Tags <code>shortlink:latest</code></small></div></div>
+            <div class="pipe-step"><span>04</span><div><strong>Deploy &amp; Health Check</strong><small>Runs Compose &amp; verifies <code>/api/health</code></small></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p><strong>SHORTLINK</strong> &mdash; Smart URL Shortener with Automated CI/CD Pipeline</p>
+        <p class="footer-status" id="apiHealthBadge">Checking API status...</p>
+      </div>
+    </footer>
+
+    <!-- QR & Details Modal -->
+    <div class="modal-backdrop" id="detailsModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <h3 id="modalTitle">ShortLink Details &amp; QR Code</h3>
+          <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

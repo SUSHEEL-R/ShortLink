@@ -1,0 +1,344 @@
+{
+  "info": {
+    "_postman_id": "a7f2b4b0-9c44-4d1c-9f25-3c1a9f1d0001",
+    "name": "ShortLink API Collection",
+    "description": "Complete Postman v2.1 collection for SHORTLINK - Smart URL Shortener with Automated CI/CD Pipeline.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "urlId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "shortCode",
+      "value": "abc123",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Generate Short URL",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201 Created', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "const res = pm.response.json();",
+              "if (res && res.data) {",
+              "  pm.collectionVariables.set('urlId', res.data._id);",
+              "  pm.collectionVariables.set('shortCode', res.data.shortCode);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"originalUrl\": \"https://www.example.com/products/electronics/mobile-phones\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/shorten",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "shorten"
+          ]
+        },
+        "description": "Generates a unique short code, short URL, and QR code Data URL for the given long URL."
+      },
+      "response": [
+        {
+          "name": "201 Created - Short URL Generated",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originalUrl\": \"https://www.example.com/products/electronics/mobile-phones\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/shorten",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shorten"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"66c1f9a2b4d9a21f48e29011\",\n    \"originalUrl\": \"https://www.example.com/products/electronics/mobile-phones\",\n    \"shortCode\": \"abc123\",\n    \"shortUrl\": \"http://localhost:3000/abc123\",\n    \"clicks\": 0,\n    \"createdAt\": \"2026-12-16T10:00:00.000Z\",\n    \"lastAccessedAt\": null,\n    \"qrCode\": \"data:image/png;base64,...\"\n  }\n}"
+        },
+        {
+          "name": "400 Bad Request - Invalid URL",
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": false,\n  \"error\": \"Invalid URL format. Include http:// or https://.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Get All URLs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/urls",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "urls"
+          ]
+        },
+        "description": "Retrieves all shortened URLs ordered from newest to oldest."
+      },
+      "response": [
+        {
+          "name": "200 OK - List of URLs",
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"count\": 1,\n  \"data\": [\n    {\n      \"_id\": \"66c1f9a2b4d9a21f48e29011\",\n      \"originalUrl\": \"https://www.example.com/products/electronics/mobile-phones\",\n      \"shortCode\": \"abc123\",\n      \"shortUrl\": \"http://localhost:3000/abc123\",\n      \"clicks\": 2,\n      \"createdAt\": \"2026-12-16T10:00:00.000Z\",\n      \"lastAccessedAt\": \"2026-12-16T10:05:00.000Z\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Get URL Details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/urls/{{urlId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "urls",
+            "{{urlId}}"
+          ]
+        },
+        "description": "Retrieves details and QR code for a specific shortened URL by MongoDB ID."
+      },
+      "response": [
+        {
+          "name": "200 OK - URL Details",
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"66c1f9a2b4d9a21f48e29011\",\n    \"originalUrl\": \"https://www.example.com/products/electronics/mobile-phones\",\n    \"shortCode\": \"abc123\",\n    \"shortUrl\": \"http://localhost:3000/abc123\",\n    \"clicks\": 2,\n    \"createdAt\": \"2026-12-16T10:00:00.000Z\",\n    \"lastAccessedAt\": \"2026-12-16T10:05:00.000Z\",\n    \"qrCode\": \"data:image/png;base64,...\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. Redirect to Original URL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/{{shortCode}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "{{shortCode}}"
+          ]
+        },
+        "description": "Redirects (302 Found) to the original URL and increments click count. Disable 'Automatically follow redirects' in Postman settings to inspect the 302 Location header directly."
+      },
+      "response": [
+        {
+          "name": "302 Found - Redirect",
+          "status": "Found",
+          "code": 302,
+          "header": [
+            {
+              "key": "Location",
+              "value": "https://www.example.com/products/electronics/mobile-phones"
+            }
+          ],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "5. Delete URL",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/urls/{{urlId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "urls",
+            "{{urlId}}"
+          ]
+        },
+        "description": "Deletes a shortened URL record by MongoDB ID."
+      },
+      "response": [
+        {
+          "name": "200 OK - Deleted",
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"message\": \"Short URL deleted successfully.\",\n  \"data\": {\n    \"_id\": \"66c1f9a2b4d9a21f48e29011\",\n    \"shortCode\": \"abc123\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Get Analytics",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/analytics",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "analytics"
+          ]
+        },
+        "description": "Returns total URLs created, total clicks, active links, average clicks, top URLs, and recent URLs."
+      },
+      "response": [
+        {
+          "name": "200 OK - Analytics Summary",
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"success\": true,\n  \"data\": {\n    \"totalUrls\": 5,\n    \"totalClicks\": 24,\n    \"activeLinks\": 4,\n    \"averageClicks\": 4.8,\n    \"topUrls\": [],\n    \"recentUrls\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        },
+        "description": "Verifies API and MongoDB health status (also checked by Jenkins Stage 7 and Docker HEALTHCHECK)."
+      },
+      "response": [
+        {
+          "name": "200 OK - Healthy",
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"status\": \"ok\",\n  \"service\": \"ShortLink\",\n  \"database\": \"connected\",\n  \"uptime\": 42,\n  \"timestamp\": \"2026-12-16T10:00:00.000Z\"\n}"
+        }
+      ]
+    }
+  ]
+}
